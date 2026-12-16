@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊圣诞旺季评论洞察周 | Shulex VOC</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#eef1f5; font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif; color:#1f2937; -webkit-font-smoothing:antialiased; }
+  .wrap { width:750px; max-width:100%; margin:0 auto; background:#fffaf3; overflow:hidden; }
+
+  /* ===== Hero ===== */
+  .hero { background:linear-gradient(150deg,#0c3d2e 0%,#14543b 45%,#1d2f2a 100%); color:#fff; padding:64px 56px 58px; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle,rgba(212,175,55,.22),transparent 68%); top:-140px; right:-120px; }
+  .hero::after { content:"✦"; position:absolute; font-size:38px; color:rgba(232,184,75,.45); top:48px; right:70px; }
+  .tag { display:inline-flex; align-items:center; gap:8px; font-size:20px; letter-spacing:2px; color:#f3d98b; border:1px solid rgba(232,184,75,.5); border-radius:999px; padding:8px 20px; margin-bottom:28px; }
+  .hero h1 { font-size:52px; line-height:1.3; font-weight:800; letter-spacing:1px; margin-bottom:22px; position:relative; z-index:1; }
+  .hero h1 em { font-style:normal; color:#f3d98b; }
+  .hero .sub { font-size:23px; line-height:1.75; color:#cfe3d9; max-width:600px; position:relative; z-index:1; }
+  .hero .date { display:inline-block; margin-top:32px; font-size:19px; color:#0c3d2e; background:#f3d98b; padding:10px 24px; border-radius:8px; font-weight:700; letter-spacing:1px; }
+
+  /* ===== Value strip ===== */
+  .value { background:#fff; padding:40px 56px; border-bottom:2px solid #f0e6d6; }
+  .value .label { font-size:18px; color:#b8892b; font-weight:700; letter-spacing:3px; margin-bottom:14px; }
+  .value p { font-size:25px; line-height:1.7; font-weight:600; color:#243b32; }
+
+  /* ===== Section common ===== */
+  section { padding:56px; }
+  .kicker { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .kicker .no { font-size:18px; font-weight:800; color:#fff; background:#b81d22; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .kicker .txt { font-size:19px; color:#b81d22; font-weight:700; letter-spacing:2px; }
+  h2 { font-size:36px; line-height:1.4; color:#16352b; margin-bottom:20px; font-weight:800; }
+  .lead { font-size:22px; line-height:1.85; color:#53635c; }
+
+  /* ===== Pain ===== */
+  .pain { background:#fffaf3; }
+  .quote-box { margin-top:28px; background:#fff; border-left:6px solid #b81d22; padding:28px 32px; border-radius:0 12px 12px 0; box-shadow:0 6px 20px rgba(30,50,40,.06); }
+  .quote-box .q { font-size:26px; font-weight:700; line-height:1.6; color:#8f1519; }
+  .pain .questions { margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .pain .questions div { background:#f3efe6; border-radius:10px; padding:18px 22px; font-size:20px; color:#40534a; }
+
+  /* ===== Capability cards ===== */
+  .cap { background:#fff; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px; }
+  .card { background:#fbf7ef; border:1px solid #eee2cc; border-radius:14px; padding:26px 26px 24px; position:relative; }
+  .card .ic { font-size:30px; margin-bottom:12px; }
+  .card h3 { font-size:23px; color:#16352b; margin-bottom:8px; }
+  .card p { font-size:18px; line-height:1.7; color:#63736b; }
+  .card .badge { position:absolute; top:20px; right:20px; font-size:15px; color:#b8892b; }
+
+  /* ===== Three decisions ===== */
+  .decide { background:linear-gradient(160deg,#0c3d2e,#174c39); color:#fff; }
+  .decide h2 { color:#fff; }
+  .decide .lead { color:#bfd8cd; }
+  .steps { margin-top:30px; counter-reset:s; }
+  .step { display:flex; gap:20px; align-items:flex-start; padding:18px 0; border-bottom:1px dashed rgba(255,255,255,.18); }
+  .step:last-child { border-bottom:none; }
+  .step .n { counter-increment:s; flex:none; width:42px; height:42px; border-radius:50%; background:#f3d98b; color:#0c3d2e; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .step .t { font-size:21px; line-height:1.6; padding-top:6px; }
+
+  /* ===== Flow ===== */
+  .flow { background:#fffaf3; }
+  .flowbox { margin-top:28px; background:#fff; border:1px solid #eee2cc; border-radius:16px; padding:34px 30px; }
+  .flowline { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .fl { background:#eef5f0; border:1px solid #cfe0d5; color:#1c4a37; font-size:18px; font-weight:600; padding:12px 16px; border-radius:10px; }
+  .arw { color:#b8892b; font-size:22px; font-weight:800; }
+  .flow .note { margin-top:22px; font-size:17px; color:#8a948e; line-height:1.7; }
+  .flow .roles { margin-top:24px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .flow .roles div { background:#f7f3ea; border-radius:10px; padding:18px; font-size:17px; line-height:1.65; color:#4c5b54; }
+  .flow .roles b { color:#16352b; display:block; margin-bottom:6px; font-size:19px; }
+
+  /* ===== Effect ===== */
+  .effect { background:linear-gradient(160deg,#0c3d2e,#174c39); color:#fff; }
+  .effect h2 { color:#fff; }
+  .effect .lead { color:#bfd8cd; }
+  .effect .grid { margin-top:28px; }
+  .effect .ecard { background:rgba(255,255,255,.07); border:1px solid rgba(243,217,139,.28); border-radius:14px; padding:22px 24px; }
+  .effect .ecard .ic { font-size:28px; margin-bottom:10px; }
+  .effect .ecard h3 { font-size:21px; margin-bottom:8px; color:#f3d98b; }
+  .effect .ecard p { font-size:17px; line-height:1.7; color:#d7e6de; }
+  .effect .flag { margin-top:26px; background:rgba(243,217,139,.12); border:1px solid rgba(243,217,139,.35); border-radius:12px; padding:18px 24px; font-size:19px; line-height:1.7; color:#f6e7c4; }
+
+  /* ===== CTA ===== */
+  .cta { background:#fff; text-align:center; padding:56px; }
+  .cta .big { font-size:34px; font-weight:800; color:#16352b; line-height:1.5; margin-bottom:12px; }
+  .cta .desc { font-size:20px; line-height:1.8; color:#63736b; max-width:620px; margin:0 auto 30px; }
+  .offer-wrap { background:linear-gradient(120deg,#fff7e6,#fff1e8); border:2px solid #e8b84b; border-radius:18px; padding:30px 34px; max-width:640px; margin:0 auto; box-shadow:0 8px 24px rgba(184,29,34,.08); }
+  .offer-wrap .ot { font-size:24px; font-weight:800; color:#b81d22; margin-bottom:22px; letter-spacing:1px; }
+  .offer-wrap .orow { display:flex; align-items:center; text-align:left; gap:18px; padding:14px 0; border-top:1px dashed #e3cfa6; }
+  .offer-wrap .orow:first-of-type { border-top:none; }
+  .offer-wrap .otag { flex:none; background:#b81d22; color:#fff; font-size:19px; font-weight:800; padding:8px 20px; border-radius:8px; min-width:96px; text-align:center; }
+  .offer-wrap .otxt { font-size:19px; line-height:1.7; color:#5c4632; }
+  .offer-wrap .otxt b { color:#b81d22; font-size:22px; }
+  .cta .entry { margin-top:26px; font-size:19px; color:#53635c; }
+  .cta .entry b { color:#16352b; }
+  .cta .mini { margin-top:20px; font-size:16px; color:#8a948e; line-height:1.9; }
+  .cta .code { display:inline-block; background:#f7f3ea; border:1px dashed #c9b48a; padding:4px 14px; border-radius:6px; color:#8a6a23; font-weight:700; }
+
+  /* ===== Footer ===== */
+  footer { background:#eef1f5; padding:34px 56px; font-size:15px; color:#87918b; line-height:1.9; }
+  footer b { color:#5a665f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">🎄 亚马逊圣诞旺季评论洞察周</div>
+    <h1>流量还在，<br>别让最后一波订单<br><em>输在卖点没讲对</em></h1>
+    <div class="sub">用自己和竞品的 ASIN，从真实评论中整理购买动因、礼品使用场景、购买顾虑、竞品差异与差评风险，为 Holiday Deals 最后冲刺提供优化依据。</div>
+    <div class="date">活动时间：2026.12.15 — 12.24</div>
+  </div>
+
+  <div class="value">
+    <div class="label">一句话价值主张</div>
+    <p>不再靠猜消费者想看什么，而是从真实评论中找到：Listing 应该突出什么、顾虑应该解释什么、竞品为什么更容易被选择。</p>
+  </div>
+
+  <section class="pain">
+    <div class="kicker"><span class="no">1</span><span class="txt">被忽略的问题</span></div>
+    <h2>消费者真正想买的理由，<br>你的 Listing 讲清楚了吗？</h2>
+    <p class="lead">Amazon Holiday Deals 正在进行，圣诞购物进入最后冲刺。这个阶段卖家常见的动作是继续调广告、改价格、加优惠，但还有一个容易被忽略的问题——</p>
+    <div class="quote-box">
+      <div class="q">消费者真正想买的理由，<br>你的 Listing 讲清楚了吗？</div>
+    </div>
+    <div class="questions">
+      <div>为什么买家选择这类产品？</div>
+      <div>送给谁、在什么场景使用？</div>
+      <div>下单前最担心什么？</div>
+      <div>竞品为什么更容易被认可？</div>
+    </div>
+    <p class="lead" style="margin-top:24px;">在礼品和节日购物场景下，买家会更快比较适用人群、使用场景、核心体验和潜在问题。卖点没讲中需求、关键顾虑没解释，仅靠折扣也未必能帮助买家做决定。这些答案，其实已经分散在自己和竞品的真实评论里。</p>
+  </section>
+
+  <section class="cap">
+    <div class="kicker"><span class="no">2</span><span class="txt">把分散评论整理成可用结论</span></div>
+    <h2>一个 ASIN，看清六个维度</h2>
+    <p class="lead">Shulex VOC AI 通过自己或竞品的一个或多个 ASIN，将分散评论整理成：</p>
+    <div class="grid">
+      <div class="card"><span class="badge">01</span><div class="ic">🎯</div><h3>购买动因</h3><p>消费者为什么选择这类产品，真正的决策触发点是什么。</p></div>
+      <div class="card"><span class="badge">02</span><div class="ic">🎁</div><h3>使用与礼品场景</h3><p>谁在用、在什么情境下用，适合写进 Listing 和图片的场景。</p></div>
+      <div class="card"><span class="badge">03</span><div class="ic">⚠️</div><h3>购买顾虑</h3><p>哪些负面体验和预期落差，值得在 Listing、图片或 FAQ 提前说明。</p></div>
+      <div class="card"><span class="badge">04</span><div class="ic">💡</div><h3>产品机会</h3><p>高频抱怨、产品优缺点与尚未被满足的需求。</p></div>
+      <div class="card"><span class="badge">05</span><div class="ic">⚔️</div><h3>竞品差异</h3><p>竞品被认可或被抱怨的地方，找到该强调的差异或该补的短板。</p></div>
+      <div class="card"><span class="badge">06</span><div class="ic">🗣️</div><h3>评论原声</h3><p>返回真实评论原声，每一个重要判断都可以核验。</p></div>
+    </div>
+  </section>
+
+  <section class="decide">
+    <div class="kicker"><span class="no" style="background:#f3d98b;color:#0c3d2e;">3</span><span class="txt" style="color:#f3d98b;">不替你做决策，帮你更快回答</span></div>
+    <h2>旺季最后阶段，<br>先回答这四个问题</h2>
+    <p class="lead">它不替卖家做经营决策，而是帮助产品、运营和营销团队更快形成判断：</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span class="t">当前 Listing 最应该突出哪个购买理由？</span></div>
+      <div class="step"><span class="n">2</span><span class="t">哪些购买顾虑需要补充说明？</span></div>
+      <div class="step"><span class="n">3</span><span class="t">面对竞品，应该强调自身差异还是补充短板？</span></div>
+      <div class="step"><span class="n">4</span><span class="t">哪些体验问题需要提前进入 Q1 产品优化清单？</span></div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div class="kicker"><span class="no">4</span><span class="txt">2 分钟案例演示</span></div>
+    <h2>一份评论分析真正有用，<br>是让你知道下一步怎么做</h2>
+    <p class="lead">以美国站保温水杯为演示场景，把自己和竞品的 ASIN 放入报告后，可以沿着这条路径分析：</p>
+    <div class="flowbox">
+      <div class="flowline">
+        <span class="fl">使用场景</span><span class="arw">→</span>
+        <span class="fl">购买动因</span><span class="arw">→</span>
+        <span class="fl">产品体验</span><span class="arw">→</span>
+        <span class="fl">未满足需求</span><span class="arw">→</span>
+        <span class="fl">竞品差异</span><span class="arw">→</span>
+        <span class="fl">评论原声验证</span>
+      </div>
+      <div class="roles">
+        <div><b>对运营</b>判断 Listing 应该突出哪些场景和卖点。</div>
+        <div><b>对产品</b>识别需优先关注的问题和下一代产品机会。</div>
+        <div><b>对营销</b>找到消费者真实使用的表达，而非凭经验写内容。</div>
+      </div>
+      <div class="note">注：这是产品能力演示，不是保温水杯类目的经营结论。具体分析结果以实际 ASIN 生成的报告为准。</div>
+    </div>
+  </section>
+
+  <section class="effect">
+    <div class="kicker"><span class="no" style="background:#f3d98b;color:#0c3d2e;">5</span><span class="txt" style="color:#f3d98b;">产品效果</span></div>
+    <h2>从一条条翻评论，<br>到直接拿到可用的结论</h2>
+    <p class="lead">同样看评论，Shulex VOC 让团队把时间花在判断上，而不是整理上：</p>
+    <div class="grid">
+      <div class="ecard"><div class="ic">⚡</div><h3>更快</h3><p>输入 ASIN 自动整理六大维度，几分钟拿到过去人工几天的分析量。</p></div>
+      <div class="ecard"><div class="ic">🎯</div><h3>更准</h3><p>每个结论都能返回真实评论原声核验，不靠猜、不靠拍脑袋。</p></div>
+      <div class="ecard"><div class="ic">🔁</div><h3>更可用</h3><p>输出直接对接 Listing、产品与内容优化，旺季能改、Q1 能落地。</p></div>
+      <div class="ecard"><div class="ic">👥</div><h3>更协同</h3><p>运营、产品、营销看同一份分析依据，减少反复沟通与口径分歧。</p></div>
+    </div>
+    <div class="flag">具体效果以客户实际 ASIN 生成的报告为准；工具帮助发现、判断和优化，不承诺直接提升销量或降低退货率。</div>
+  </section>
+
+  <section class="cta">
+    <div class="big">旺季专享 · 评论洞察限时权益</div>
+    <div class="desc">现在开通，用自己和竞品的 ASIN 做一次完整的旺季评论洞察。</div>
+    <div class="offer-wrap">
+      <div class="ot">🎁 Holiday Deals 限时福利</div>
+      <div class="orow"><div class="otag">个人版</div><div class="otxt">1280 元/年，填写渠道码 <span class="code">siyu</span>，<b>额外赠送 1 个月</b>使用时长</div></div>
+      <div class="orow"><div class="otag">团队版</div><div class="otxt">7980 元/年，填写渠道码 <span class="code">siyu</span>，<b>赠送 2 个月</b>使用时长，适合持续分析多个产品与竞品</div></div>
+    </div>
+    <div class="entry">新用户微信登录后，符合条件账号自动领取 <b>3 天试用</b>：www.voc.ai/cn</div>
+    <div class="mini">12 月 26 日后本文将切换为「旺季评论复盘＋Q1 改品」内容，欢迎收藏。</div>
+  </section>
+
+  <footer>
+    <b>使用说明：</b>本活动由 Shulex VOC 围绕 Amazon Holiday Deals 节点策划，不是亚马逊官方联合活动。工具帮助发现、判断和优化，不承诺直接提升销量、降低退货率或获取页面标注的 100% 全部评论。分析结果以实际 ASIN 生成的报告为准。<br>
+    <b>活动时间：</b>2026 年 12 月 15 日—12 月 24 日；12 月 26 日后统一切换为「旺季评论复盘＋Q1 改品」内容。
+  </footer>
+
+</div>
+</body>
+</html>
